@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-25, how the app's sign-in tokens work, corrected
+
+- The iOS app document and the API contract said the app's refresh token is replaced each time it is used. It is not: it stays the same until the session ends, at sign-out, after 30 days without use, or at most 365 days after sign-in. The API contract also said access tokens last 15 minutes; they last 5. Only the documents changed, not how sign-in works.
+- On iPhone, a copy of the refresh token left in the system's web cache by app versions before 1.7.1 would therefore have worked until its session ended.
+
 ## 2026-11-09, AI apps read strands when the person shares them
 
 - With Share private data turned on for an AI app under the sheet that names strands, the private reason behind each thread and contract terms, and while unlocked on the phone, the AI app can read the person's strands as well as contract terms. On November 9, 2026 this was shown end to end: Claude read a contract's terms and the account's strands on a new account with the iPhone app 1.9.1.
