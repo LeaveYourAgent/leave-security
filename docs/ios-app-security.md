@@ -97,7 +97,7 @@ Email and Code screens and calls two Leave routes instead of a hosted sign-in pa
 | Code screen, "Continue" | `POST /auth/verify { email, code, device }` | returns access and refresh tokens, whether the email is new, and whether this device is approved |
 | Refresh | `POST /auth/refresh` | refresh token kept in the Keychain, this device only, never synced |
 
-Access tokens live 5 minutes. Refresh tokens are rotated on use, and a session ends after 30 days without use and at most 365 days after sign-in (corrected 2026-11-02: this line said 15 minutes and 30 days). Passkeys as a
+Access tokens live 5 minutes. The refresh token stays the same for the whole session: our server exchanges it with WorkOS using a secret the phone never has, and WorkOS returns the same token. A session ends when the athlete signs out, after 30 days without use, or at most 365 days after sign-in, and its refresh token then stops working (corrected 2026-12-25: this line said refresh tokens are rotated on use; corrected 2026-11-02: it said 15 minutes and 30 days). Passkeys as a
 second factor are planned.
 
 **New-device rule (Live, build 72).** A device the account has never seen gets no private
@@ -321,6 +321,7 @@ update.
 
 On iPhone, the system's web cache has kept copies of some of Leave's server answers, the
 sign-in tokens among them, in the app's cache folder on the phone, outside the Keychain.
+A copy of the refresh token would have worked until its session ended (added 2026-12-25).
 The folder is not in iCloud or computer backups. Since 2026-11-02, Leave's servers tell
 the phone not to keep any answer that carries account data. Since app 1.7.1 (build 84), the
 app keeps no server answer on disk and deletes the copies earlier versions left when it
